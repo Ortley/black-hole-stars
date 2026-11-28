@@ -16,6 +16,7 @@ var target_idx := -1
 var targets: Array[Target] = []
 var target_idxs: Array[int] = []
 
+var scaled_clone: Node3D
 func _ready() -> void:
 	can_sleep = false
 	add_to_group("space_bodies")
@@ -36,8 +37,6 @@ func _ready() -> void:
 	
 	self.hit.connect(func ():
 		queue_free())
-	
-	await get_tree().root.ready
 	target_idx = 0
 	#attack_target = Targets.target_target(0)
 
@@ -49,6 +48,12 @@ func _process(_delta: float) -> void:
 		targets[i].real_pos.x = targets[i].global_position.x - global_position.x + real_trans.origin.x
 		targets[i].real_pos.y = targets[i].global_position.y - global_position.y + real_trans.origin.y
 		targets[i].real_pos.z = targets[i].global_position.z - global_position.z + real_trans.origin.z
+	
+	#if scaled_clone:
+		#var real := real_trans.origin.divf(Globals.scale)
+		#scaled_clone.position.x = real.x
+		#scaled_clone.position.y = real.y
+		#scaled_clone.position.z = real.z
 	
 	if Targets.is_target_live(0) == false:
 		for weapon in weapons:
@@ -101,7 +106,7 @@ func _process(_delta: float) -> void:
 					apply_impulse(force, offset)
 					Util.pf64_add(applied_wrench, DoubleVector.get_wrench(DoubleVector.from_vec3(force), DoubleVector.from_vec3(offset)))
 					weapon_times[w] += weapon_intervals[w] * (1 + (randf() - 0.5) * weapon_jitter[w])
-				#print(applied_wrench)
+					SignalBus.weapon_fired.emit()
 			else:
 				weapon_times[w] = maxf(0, weapon_times[w])
 	if is_firing == false:
