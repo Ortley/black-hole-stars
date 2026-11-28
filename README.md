@@ -39,7 +39,7 @@ Supported platforms:
   > However, the server does not require COOP or COEP, since it packages with a service worker that spoofs these features (lmk if I'm just lying to your face)
 
 ### From source
-Godot Version 4.6.3 was used during development. If errors occur use that version
+Godot Version 4.7.2 was used during development. If errors occur use that version
 ```
 git clone https://github.com/Ortley/black-hole-stars
 cd black-hole-stars
@@ -48,7 +48,7 @@ godot project.godot # Or import using the Godot GUI
 
 My godot version
 ```
-Godot Engine v4.6.3.stable.nixpkgs.35e80b3a8 - https://godotengine.org
-Vulkan 1.4.354 - Forward+ - Using Device #1: NVIDIA - NVIDIA GeForce GTX 1660 Ti with Max-Q Design (NVK TU116)
+Godot Engine v4.7.2.stable.nixpkgs.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.363 - Forward+ - Using Device #1: NVIDIA - NVIDIA GeForce GTX 1660 Ti with Max-Q Design (NVK TU116)
 ```
 
