@@ -6,7 +6,6 @@ const ONTARGET_OVERLAY = preload("uid://cgfk2ouwi3w0y")
 
 var list: Array[DoubleVector] = []
 var mask: Array[bool] = []
-#var targetted: PackedInt64Array
 var lane: PackedInt64Array = []
 var ontarget: Array[bool] = []
 
@@ -18,51 +17,48 @@ var untargetted_mm: MultiMeshInstance3D
 var targetted_mm: MultiMeshInstance3D
 var ontarget_mm: MultiMeshInstance3D
 
-func _ready() -> void:
-	var setup := func () -> MultiMeshInstance3D:
-		var mm = MultiMeshInstance3D.new()
-		add_child(mm)
-		mm.owner = self
-		mm.layers = 8
-		mm.multimesh = MultiMesh.new()
-		mm.multimesh.mesh = QuadMesh.new()
-		mm.multimesh.mesh.size = Vector2(0.05, 0.05)
-		mm.multimesh.transform_format = MultiMesh.TRANSFORM_3D
-		
-		return mm
+func _create_mm(material_override: Material) -> MultiMeshInstance3D:
+	var mm = MultiMeshInstance3D.new()
+	add_child(mm)
+	mm.owner = self
+	mm.layers = 8
 	
-	untargetted_mm = setup.call()
-	untargetted_mm.material_override = TARGET_OVERLAY
-	targetted_mm = setup.call()
-	targetted_mm.material_override = TARGETTED_OVERLAY
-	ontarget_mm = setup.call()
-	ontarget_mm.material_override = ONTARGET_OVERLAY
+	mm.multimesh = MultiMesh.new()
+	mm.multimesh.mesh = QuadMesh.new()
+	mm.multimesh.mesh.size = Vector2(0.05, 0.05)
+	
+	mm.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	
+	mm.material_override = material_override
+	
+	return mm
 
 
-var prev
+func _ready() -> void:
+	untargetted_mm = _create_mm(TARGET_OVERLAY)
+	targetted_mm = _create_mm(TARGETTED_OVERLAY)
+	ontarget_mm = _create_mm(ONTARGET_OVERLAY)
+
 func _physics_process(delta: float) -> void:
-	if ontarget != prev:
-		print(ontarget)
-	prev = ontarget.duplicate()
-	#print(ontarget)
 	var offset := 0
 	var ontarget_count := 0
 	var targetted_count := 0
 	var untargetted_count := 0
+	var origin := Globals.origin.to_vec3()
 	for i in list.size():
 		if mask[i] == false:
 			continue
 		#untargetted_mm.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, list[i].to_vec3()))
 		if ontarget[i] == true:
-			ontarget_mm.multimesh.set_instance_transform(i - offset, Transform3D(Basis.IDENTITY, list[i].to_vec3()))
+			ontarget_mm.multimesh.set_instance_transform(i - offset, Transform3D(Basis.IDENTITY, list[i].to_vec3() - origin))
 			offset += 1
 			ontarget_count += 1
 		elif ontarget[i]:
-			targetted_mm.multimesh.set_instance_transform(i - offset, Transform3D(Basis.IDENTITY, list[i].to_vec3()))
+			targetted_mm.multimesh.set_instance_transform(i - offset, Transform3D(Basis.IDENTITY, list[i].to_vec3() - origin))
 			offset += 1
 			targetted_count += 1
 		else:# lane[i] == 0:
-			untargetted_mm.multimesh.set_instance_transform(i - offset, Transform3D(Basis.IDENTITY, list[i].to_vec3()))
+			untargetted_mm.multimesh.set_instance_transform(i - offset, Transform3D(Basis.IDENTITY, list[i].to_vec3() - origin))
 			untargetted_count += 1
 	
 	ontarget_mm.multimesh.visible_instance_count = ontarget_count
@@ -72,16 +68,12 @@ func _physics_process(delta: float) -> void:
 
 func target_target(t: int) -> DoubleVector:
 	lane[t] += 1
-	#targetted.insert(targetted.bsearch(t), t)
-	#targetted_mm.multimesh.instance_count = targetted.size()
 	
 	return list[t]
 
 func untarget_target(t: int) -> void:
 	lane[t] -= 1
 	ontarget[t] = false
-	#targetted.erase(targetted.find(t))
-	#targetted_mm.multimesh.instance_count = targetted.size()
 
 func add_target(t: Target) -> int:
 	var idx := -1
@@ -104,11 +96,6 @@ func add_target(t: Target) -> int:
 		free_count -= 1
 		lowest_free = idx
 		highest_free = max(lowest_free, highest_free)
-	
-	print(list)
-	print(mask)
-	print(lane)
-	print(ontarget)
 	
 	return idx
 

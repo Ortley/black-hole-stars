@@ -15,12 +15,6 @@ func _ready() -> void:
 	multimesh.mesh = BULLET_20_MM
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	layers = 2
-	
-	
-	#while true:
-		#var prev := count
-		#await get_tree().create_timer(1.0).timeout
-		#print("new %s" % (count - prev))
 
 func create(at: DoubleVector, global_basis: Basis, velocity: Vector3, mass: float, scale: float):
 	count += 1
@@ -29,14 +23,6 @@ func create(at: DoubleVector, global_basis: Basis, velocity: Vector3, mass: floa
 	velocities.append(velocity)
 	masses.append(mass)
 	scales.append(scale)
-	#multimesh.set_instance_transform(count - 1, Transform3D(global_basis, at.to_vec3()))
-	#
-	#
-	#new.global_transform = Transform3D(global_basis, at.to_vec3())
-	#new.linear_velocity = velocity
-	#
-	#root.add_child(new)
-	#new.owner = root
 
 const E := 1.0
 func move_and_bounce(i: int, delta: float, space: PhysicsDirectSpaceState3D) -> void:

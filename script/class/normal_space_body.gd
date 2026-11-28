@@ -10,12 +10,11 @@ var weapon_times: PackedFloat64Array
 var weapon_jitter: PackedFloat64Array
 var prev: Vector3
 
-var attack_target := DoubleVector.new(0.0, 3.0, -10.0)
+#var attack_target := DoubleVector.new(0.0, 3.0, -10.0)
 var target_idx := -1
 
 var targets: Array[Target] = []
 var target_idxs: Array[int] = []
-@onready var trail: Path3D = get_node_or_null("Trail")
 
 func _ready() -> void:
 	can_sleep = false
@@ -27,7 +26,7 @@ func _ready() -> void:
 			rcs.append(child)
 		elif child is Weapon:
 			weapons.append(child)
-			weapon_intervals.append(60.0/child.rpm)
+			weapon_intervals.append( 60.0 / child.rpm )
 			weapon_times.append(0)
 			weapon_jitter.append(0.5)
 		elif child is Target:
@@ -38,24 +37,14 @@ func _ready() -> void:
 	self.hit.connect(func ():
 		queue_free())
 	
-	if trail:
-		trail.curve.point_count = 4
-		print(trail.curve.get_point_position(0))
-		while trail.curve.point_count < 4:
-			trail.curve.add_point(Vector3.ZERO)
-	
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().root.ready
 	target_idx = 0
-	attack_target = Targets.target_target(0)
+	#attack_target = Targets.target_target(0)
 
 var is_firing: bool = false
 var applied_wrench: PackedFloat64Array = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
 func _process(_delta: float) -> void:
-	if trail:
-		for i in trail.curve.point_count - 1:
-			trail.curve.set_point_position(i, trail.curve.get_point_position(i + 1))
-		trail.curve.set_point_position(trail.curve.point_count - 1, global_position)
 	for i in targets.size():
 		targets[i].real_pos.x = targets[i].global_position.x - global_position.x + real_trans.origin.x
 		targets[i].real_pos.y = targets[i].global_position.y - global_position.y + real_trans.origin.y
@@ -66,6 +55,7 @@ func _process(_delta: float) -> void:
 			weapon.has_target = false
 		return
 	
+	var attack_target := Targets.list[target_idx]
 	var global := attack_target.sub(Globals.origin).to_vec3()
 	
 	for weapon in weapons:
@@ -74,6 +64,7 @@ func _process(_delta: float) -> void:
 	
 	if weapons and target_idx != -1:
 		Targets.ontarget[target_idx] = false
+		print(attack_target)
 	for w in weapons.size():
 		var weapon := weapons[w]
 		if target_idx != -1:
@@ -110,7 +101,7 @@ func _process(_delta: float) -> void:
 					apply_impulse(force, offset)
 					Util.pf64_add(applied_wrench, DoubleVector.get_wrench(DoubleVector.from_vec3(force), DoubleVector.from_vec3(offset)))
 					weapon_times[w] += weapon_intervals[w] * (1 + (randf() - 0.5) * weapon_jitter[w])
-				print(applied_wrench)
+				#print(applied_wrench)
 			else:
 				weapon_times[w] = maxf(0, weapon_times[w])
 	if is_firing == false:

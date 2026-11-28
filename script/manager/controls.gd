@@ -30,8 +30,6 @@ func switch_target(t: int) -> void:
 	Targets.untarget_target(target.target_idx)
 	t %= Targets.list.size()
 	target.target_idx = t
-	target.attack_target = Targets.target_target(target.target_idx)
-	
 
 var was_angular_velocity_low := true
 func _physics_process(delta: float) -> void:
