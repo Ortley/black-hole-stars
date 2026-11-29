@@ -4,10 +4,14 @@ const BULLET_20_MM: CylinderMesh = preload("uid://sly621eai8je")
 
 var count: int
 var positions: PackedVector3Array
+var mask: Array[bool]
 var bases: Array[Basis] # plural of Basis
 var velocities: PackedVector3Array
 var masses: PackedFloat64Array
 var scales: PackedFloat64Array
+
+var lowest_free = 0
+var free_count = 0
 
 func _ready() -> void:
 	multimesh = MultiMesh.new()
@@ -17,16 +21,39 @@ func _ready() -> void:
 	layers = 2
 
 func create(at: DoubleVector, global_basis: Basis, velocity: Vector3, mass: float, scale: float):
+	
+	#velocity /= 50
 	count += 1
-	positions.append(at.to_vec3())
-	bases.append(global_basis.rotated(global_basis.x, PI/2))
-	velocities.append(velocity)
-	masses.append(mass)
-	scales.append(scale)
+	
+	if free_count == 0:
+		positions.append(at.to_vec3())
+		mask.append(true)
+		bases.append(global_basis.rotated(global_basis.x, PI/2))
+		velocities.append(velocity)
+		masses.append(mass)
+		scales.append(scale)
+	else:
+		var idx := mask.find(true, lowest_free)
+		if idx == -1:
+			idx = mask.find(true, lowest_free)
+			if idx == -1:
+				free_count = 0
+				create(at, global_basis, velocity, mass, scale)
+				return
+		
+		positions[idx] = at.to_vec3()
+		mask[idx] = true
+		bases[idx] = global_basis.rotated(global_basis.x, PI/2)
+		velocities[idx] = velocity
+		masses[idx] = mass
+		scales[idx] = scale
+func free_p(idx: int) -> void:
+	mask[idx] = false
+	lowest_free = mini(lowest_free, idx)
 
 const E := 1.0
 func move_and_bounce(i: int, delta: float, space: PhysicsDirectSpaceState3D) -> void:
-	multimesh.set_instance_transform(i, Transform3D(bases[i] * scales[i], positions[i]))
+	multimesh.set_instance_transform(i - free_count, Transform3D(bases[i] * scales[i], positions[i]))
 	
 	# FIXME: using vector3 not doublevector
 	var start := positions[i]
@@ -91,12 +118,17 @@ func move_and_bounce(i: int, delta: float, space: PhysicsDirectSpaceState3D) -> 
 func _physics_process(delta: float) -> void:
 	# NOTE: frame time goes throught the roof when using profiler!!!
 	
-	if multimesh.instance_count != count:
-		multimesh.instance_count = count
+	if multimesh.instance_count != count - free_count:
+		multimesh.instance_count = count - free_count
 	
 	var space := get_world_3d().direct_space_state
 	for i in count:
-		move_and_bounce(i, delta, space)
+		if mask[i] == true:
+			move_and_bounce(i, delta, space)
+	
+	#if len(mask) > 5: 
+		#for i in count:
+			#mask[i] = bool(i % 2)
 
 
 func reflect_basis(b: Basis, n: Vector3) -> Basis:

@@ -7,7 +7,6 @@
 script = ExtResource("1_5s0b5")
 target_range = 2000.0
 pivot_range = 0.628
-rpm = 30.0
 projectile_scale = 2.0
 projectile_mass = 5.0
 metadata/_custom_type_script = "uid://cbjstbhhmnuuv"

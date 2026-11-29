@@ -109,6 +109,12 @@ func _input(event: InputEvent) -> void:
 		rot_cam(-event.relative.x * mouse_sens, -event.relative.y * mouse_sens)
 
 func rot_cam(x: float, y: float) -> void:
+	var euler := cam_basis.get_euler()
+	
+	
+	#cam_basis = cam_basis.rotated(cam_basis.y, x).rotated(cam_basis.x, y).orthonormalized()
+	
+	y = clampf(euler.x + y, -PI/2.0, PI/2.0) - euler.x
 	cam_basis = Basis(Vector3.UP, x) * cam_basis
 	cam_basis = cam_basis * Basis(Vector3.RIGHT, y)
 	cam_basis = cam_basis.orthonormalized()

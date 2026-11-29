@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bi1s3obwnhf3f" path="res://res/parts/weapon/long_shot.tscn" id="6_yq8tf"]
 [ext_resource type="Script" uid="uid://d4cevuntex6ih" path="res://script/class/flight_panel.gd" id="7_17rxn"]
 [ext_resource type="PackedScene" uid="uid://dcsuulrfat5wt" path="res://res/parts/thruster/big_john.tscn" id="8_sng2h"]
+[ext_resource type="Script" uid="uid://hunlfgjiv23o" path="res://script/class/controller/spinner.gd" id="9_5g16k"]
 [ext_resource type="FontFile" uid="uid://djvbd3ort6sgb" path="res://res/font/px_univga.ttf" id="9_ym5sv"]
 
 [sub_resource type="Shader" id="Shader_p1ry8"]
@@ -204,20 +205,6 @@ radius = 2.545
 radius = 4.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e2qv1"]
-
-[sub_resource type="GDScript" id="GDScript_e2qv1"]
-script/source = "extends Node
-
-@onready var target: NormalSpaceBody = $\"..\"
-
-const LOWER_BOUND = 0.0
-const UPPER_BOUND = 1.0
-
-var bvls_context: BVLS.Context
-
-func _ready() -> void:
-	bvls_context = Util.build_rcs_bvls_context(target.rcs)
-"
 
 [sub_resource type="Environment" id="Environment_17rxn"]
 ambient_light_source = 2
@@ -1076,7 +1063,7 @@ transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e
 depth = 0.2
 polygon = PackedVector2Array(-4.7000003, 0, -1.9, -1.4, 0.6, -1.4, 1.9, -0.7, 3.3, -0.4, 3.3, 0.4, 1.9, 0.7, 0.6, 1.4, -1.9, 1.4)
 
-[node name="NormalSpaceBody" type="RigidBody3D" parent="World/Normal" unique_id=2057398848]
+[node name="Evil" type="RigidBody3D" parent="World/Normal" unique_id=2057398848]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -14)
 collision_layer = 3
@@ -1084,14 +1071,14 @@ mass = 250.0
 script = ExtResource("1_5kiuu")
 metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
 
-[node name="CSGBox3D" type="CSGBox3D" parent="World/Normal/NormalSpaceBody" unique_id=1515375083]
+[node name="CSGBox3D" type="CSGBox3D" parent="World/Normal/Evil" unique_id=1515375083]
 layers = 2
 material = SubResource("StandardMaterial3D_xlg7c")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/NormalSpaceBody" unique_id=1355611854]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/Evil" unique_id=1355611854]
 shape = SubResource("BoxShape3D_qpk70")
 
-[node name="Target" type="Node3D" parent="World/Normal/NormalSpaceBody" unique_id=809850837]
+[node name="Target" type="Node3D" parent="World/Normal/Evil" unique_id=809850837]
 script = ExtResource("6_ll5lq")
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
 
@@ -1291,58 +1278,66 @@ collision_layer = 3
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/LargeMale/Target/Area3D" unique_id=1865269368]
 shape = SubResource("SphereShape3D_e2qv1")
 
-[node name="NormalSpaceBody2" type="RigidBody3D" parent="World/Normal" unique_id=1823520982]
+[node name="RandomBS" type="RigidBody3D" parent="World/Normal" unique_id=1823520982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.538702, -7.1322722, -22.50491)
 collision_layer = 3
 angular_velocity = Vector3(0.20943952, 0.20943952, 0.20943952)
 script = ExtResource("1_5kiuu")
 metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
 
-[node name="CSGSphere3D" type="CSGSphere3D" parent="World/Normal/NormalSpaceBody2" unique_id=98897662]
+[node name="CSGSphere3D" type="CSGSphere3D" parent="World/Normal/RandomBS" unique_id=98897662]
 layers = 2
 radius = 4.0
 radial_segments = 64
 rings = 32
 material = SubResource("StandardMaterial3D_5g16k")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/NormalSpaceBody2" unique_id=50663615]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/RandomBS" unique_id=50663615]
 shape = SubResource("SphereShape3D_81276")
 
-[node name="Target" type="Node3D" parent="World/Normal/NormalSpaceBody2" unique_id=649352088]
+[node name="Target" type="Node3D" parent="World/Normal/RandomBS" unique_id=649352088]
 script = ExtResource("6_ll5lq")
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
 
-[node name="NormalSpaceBody3" type="RigidBody3D" parent="World/Normal" unique_id=1188474916]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-mass = 500.0
+[node name="Spinner" type="RigidBody3D" parent="World/Normal" unique_id=1188474916]
+transform = Transform3D(1, -1.4901161e-08, 2.9802322e-08, 0, 1.0000001, 7.450581e-09, 0, 0, 1.0000001, 3.0517578e-05, 3.0000038, 0)
+mass = 5000.0
+angular_velocity = Vector3(0.017453292, 0, 0)
 script = ExtResource("1_5kiuu")
 metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
 
-[node name="CSGBox3D" type="CSGBox3D" parent="World/Normal/NormalSpaceBody3" unique_id=510442086]
+[node name="CSGBox3D" type="CSGBox3D" parent="World/Normal/Spinner" unique_id=510442086]
+layers = 2
 
-[node name="Orth4Horn" parent="World/Normal/NormalSpaceBody3" unique_id=903064482 instance=ExtResource("3_p1ry8")]
+[node name="Orth4Horn" parent="World/Normal/Spinner" unique_id=903064482 instance=ExtResource("3_p1ry8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="Orth4Horn2" parent="World/Normal/NormalSpaceBody3" unique_id=2091577058 instance=ExtResource("3_p1ry8")]
+[node name="Orth4Horn2" parent="World/Normal/Spinner" unique_id=2091577058 instance=ExtResource("3_p1ry8")]
 transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="Orth4Horn3" parent="World/Normal/NormalSpaceBody3" unique_id=1709431893 instance=ExtResource("3_p1ry8")]
+[node name="Orth4Horn3" parent="World/Normal/Spinner" unique_id=1709431893 instance=ExtResource("3_p1ry8")]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.5, 0, 0)
 
-[node name="Orth4Horn4" parent="World/Normal/NormalSpaceBody3" unique_id=294939577 instance=ExtResource("3_p1ry8")]
+[node name="Orth4Horn4" parent="World/Normal/Spinner" unique_id=294939577 instance=ExtResource("3_p1ry8")]
 transform = Transform3D(1.3113416e-07, -1, 0, 1, 1.3113416e-07, 0, 0, 0, 1, -0.5, 0, 0)
 
-[node name="Orth4Horn5" parent="World/Normal/NormalSpaceBody3" unique_id=1505869917 instance=ExtResource("3_p1ry8")]
+[node name="Orth4Horn5" parent="World/Normal/Spinner" unique_id=1505869917 instance=ExtResource("3_p1ry8")]
 transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, -2.1855694e-08, 0, -0.5)
 
-[node name="Orth4Horn6" parent="World/Normal/NormalSpaceBody3" unique_id=1671091217 instance=ExtResource("3_p1ry8")]
+[node name="Orth4Horn6" parent="World/Normal/Spinner" unique_id=1671091217 instance=ExtResource("3_p1ry8")]
 transform = Transform3D(-5.732056e-15, 4.371139e-08, 1, 1, 1.3113416e-07, 0, -1.3113416e-07, 1, -4.371139e-08, 2.1855694e-08, 0, 0.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/NormalSpaceBody3" unique_id=372762448]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/Spinner" unique_id=372762448]
 shape = SubResource("BoxShape3D_e2qv1")
 
-[node name="Spinner" type="Node" parent="World/Normal/NormalSpaceBody3" unique_id=1647799948]
-script = SubResource("GDScript_e2qv1")
+[node name="Target" type="Node3D" parent="World/Normal/Spinner" unique_id=322386461]
+script = ExtResource("6_ll5lq")
+metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
+
+[node name="SpinnerController" type="Node" parent="World/Normal" unique_id=1647799948 node_paths=PackedStringArray("target")]
+script = ExtResource("9_5g16k")
+axis = Vector3(0, 1, 0)
+target = NodePath("../Spinner")
 
 [node name="Scaled" type="CanvasLayer" parent="." unique_id=120549414]
 

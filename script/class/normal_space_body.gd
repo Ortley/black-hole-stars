@@ -42,7 +42,7 @@ func _ready() -> void:
 var is_firing: bool = false
 var applied_wrench: PackedFloat64Array = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	for i in targets.size():
 		targets[i].real_pos.x = targets[i].global_position.x - global_position.x + real_trans.origin.x
 		targets[i].real_pos.y = targets[i].global_position.y - global_position.y + real_trans.origin.y
@@ -71,17 +71,21 @@ func _process(_delta: float) -> void:
 	if weapons and target_idx != -1:
 		Targets.ontarget[target_idx] = false
 		#print(attack_target)
+	
+	#if weapon_intervals: print(weapon_times)
 	for w in weapons.size():
 		var weapon := weapons[w]
 		if target_idx != -1:
 			Targets.ontarget[target_idx] = Targets.ontarget[target_idx] or weapon.is_ontarget
-			print(weapon.is_ontarget)
+		
+		weapon_times[w] -= delta
+		if is_firing == false:
+			weapon_times[w] = maxf(weapon_times[w], 0.0)
 		if is_firing == true:
 			if weapon.barrelvisbuf == false:
 				weapon.barrel_end.visible = false
 			weapon.barrelvisbuf = false
 			#weapon.barrel_end.visible = false
-			weapon_times[w] -= _delta
 			
 			if weapon.is_ontarget:
 				var i = 0
@@ -90,9 +94,9 @@ func _process(_delta: float) -> void:
 					weapon.barrel_end.visible = true
 					weapon.barrel_end.rotation.z = randf_range(-PI, PI)
 					#weapon.target_ray.force_raycast_update()
-					
+					#
 					#if weapon.target_ray.is_colliding():
-					var v := DoubleVector.from_vec3(-weapon.pivot.global_basis.z).scale(150.0).snappedf(1e-5)
+					var v := DoubleVector.from_vec3(-weapon.pivot.global_basis.z * 150.0 + linear_velocity).snappedf(1e-5)
 					var at := DoubleVector.from_vec3(weapon.barrel_end.global_position - global_position).add(v.scale(absf(weapon_times[w])))
 					
 					Projectiles.create(
@@ -109,8 +113,7 @@ func _process(_delta: float) -> void:
 					Util.pf64_add(applied_wrench, DoubleVector.get_wrench(DoubleVector.from_vec3(force), DoubleVector.from_vec3(offset)))
 					weapon_times[w] += weapon_intervals[w] * (1 + (randf() - 0.5) * weapon_jitter[w])
 					SignalBus.weapon_fired.emit()
-			else:
-				weapon_times[w] = maxf(0, weapon_times[w])
+
 	if is_firing == false:
 		for weapon in weapons:
 			if weapon.barrelvisbuf == false:
@@ -120,8 +123,8 @@ func _process(_delta: float) -> void:
 func start_firing() -> void:
 	is_firing = true
 	
-	for w in weapons.size():
-		weapon_times[w] = 0.0
+	#for w in weapons.size():
+		#weapon_times[w] = 0.0
 
 func stop_firing() -> void:
 	is_firing = false

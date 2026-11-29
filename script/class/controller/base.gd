@@ -7,10 +7,14 @@ var applied: PackedFloat64Array = []
 var target_col: PackedFloat64Array = []
 var bvls_context: BVLS.Context
 
+var active := false
+
 func _ready() -> void:
 	bvls_context = Util.build_rcs_bvls_context(target.rcs)
+	active = true
 
 func _physics_process(delta: float) -> void:
+	if active == false: return 
 	target_col = _get_target_col()
 	activation = BVLS.solve_bvls2(bvls_context, target_col)
 	applied = __apply_activation()

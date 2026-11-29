@@ -1,0 +1,2 @@
+extends ShipController
+w
