@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ypunvoqwx5df" path="res://script/manager/space.gd" id="1_dbls1"]
 [ext_resource type="PackedScene" uid="uid://cipis777hf8e7" path="res://res/parts/rcs/orth_4_horn.tscn" id="3_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://crhu1vf6n4va3" path="res://res/parts/thruster/raptor.tscn" id="3_xlg7c"]
-[ext_resource type="Script" uid="uid://dl6ohdvmjcjjs" path="res://script/manager/controls.gd" id="5_p1ry8"]
+[ext_resource type="Script" uid="uid://dl6ohdvmjcjjs" path="res://script/class/controller/player.gd" id="5_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://c1ag7ubfdruq5" path="res://res/parts/weapon/turret_mk1.tscn" id="5_qpk70"]
 [ext_resource type="Script" uid="uid://p8ys5k2lcpa3" path="res://script/class/target.gd" id="6_ll5lq"]
 [ext_resource type="PackedScene" uid="uid://c0iqa5jt0jwtq" path="res://res/parts/test_box.tscn" id="6_xlg7c"]
@@ -202,6 +202,22 @@ radius = 2.545
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_81276"]
 radius = 4.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e2qv1"]
+
+[sub_resource type="GDScript" id="GDScript_e2qv1"]
+script/source = "extends Node
+
+@onready var target: NormalSpaceBody = $\"..\"
+
+const LOWER_BOUND = 0.0
+const UPPER_BOUND = 1.0
+
+var bvls_context: BVLS.Context
+
+func _ready() -> void:
+	bvls_context = Util.build_rcs_bvls_context(target.rcs)
+"
 
 [sub_resource type="Environment" id="Environment_17rxn"]
 ambient_light_source = 2
@@ -1295,6 +1311,38 @@ shape = SubResource("SphereShape3D_81276")
 [node name="Target" type="Node3D" parent="World/Normal/NormalSpaceBody2" unique_id=649352088]
 script = ExtResource("6_ll5lq")
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
+
+[node name="NormalSpaceBody3" type="RigidBody3D" parent="World/Normal" unique_id=1188474916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mass = 500.0
+script = ExtResource("1_5kiuu")
+metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/Normal/NormalSpaceBody3" unique_id=510442086]
+
+[node name="Orth4Horn" parent="World/Normal/NormalSpaceBody3" unique_id=903064482 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Orth4Horn2" parent="World/Normal/NormalSpaceBody3" unique_id=2091577058 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Orth4Horn3" parent="World/Normal/NormalSpaceBody3" unique_id=1709431893 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Orth4Horn4" parent="World/Normal/NormalSpaceBody3" unique_id=294939577 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(1.3113416e-07, -1, 0, 1, 1.3113416e-07, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Orth4Horn5" parent="World/Normal/NormalSpaceBody3" unique_id=1505869917 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, -2.1855694e-08, 0, -0.5)
+
+[node name="Orth4Horn6" parent="World/Normal/NormalSpaceBody3" unique_id=1671091217 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(-5.732056e-15, 4.371139e-08, 1, 1, 1.3113416e-07, 0, -1.3113416e-07, 1, -4.371139e-08, 2.1855694e-08, 0, 0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/NormalSpaceBody3" unique_id=372762448]
+shape = SubResource("BoxShape3D_e2qv1")
+
+[node name="Spinner" type="Node" parent="World/Normal/NormalSpaceBody3" unique_id=1647799948]
+script = SubResource("GDScript_e2qv1")
 
 [node name="Scaled" type="CanvasLayer" parent="." unique_id=120549414]
 
