@@ -1,32 +1,35 @@
 extends Node
 
 func _ready() -> void:
-	var a: Variant
-	var b: Array
-	
-	a = Ref.IntRW.new(15)
-	b = [a, a.reader(), a.reader()]
-	assert(b.all(func (x): return x.inner == a.inner))
-	a.inner += 1
-	assert(b.all(func (x): return x.inner == a.inner))
-	
-	
-	a = Ref.BoolRW.new(true)
-	b = [a, a.reader(), a.reader()]
-	assert(b.all(func (x): return x.inner == a.inner))
-	a.inner = false
-	assert(b.all(func (x): return x.inner == a.inner))
-	
-	a = Ref.FloatRW.new(15.0)
-	b = [a, a.reader(), a.reader()]
-	assert(b.all(func (x): return x.inner == a.inner))
-	a.inner += 1.0
-	assert(b.all(func (x): return x.inner == a.inner))
-	
-	
-	
-	print("RAN TESTS!")
-	
+	assert(func ():
+			var a: Variant
+			var b: Array
+			
+			a = Ref.IntRW.new(15)
+			b = [a, a.reader(), a.reader()]
+			assert(b.all(func (x): return x.inner == a.inner))
+			a.inner += 1
+			assert(b.all(func (x): return x.inner == a.inner))
+			
+			
+			a = Ref.BoolRW.new(true)
+			b = [a, a.reader(), a.reader()]
+			assert(b.all(func (x): return x.inner == a.inner))
+			a.inner = false
+			assert(b.all(func (x): return x.inner == a.inner))
+			
+			a = Ref.FloatRW.new(15.0)
+			b = [a, a.reader(), a.reader()]
+			assert(b.all(func (x): return x.inner == a.inner))
+			a.inner += 1.0
+			assert(b.all(func (x): return x.inner == a.inner))
+			
+			
+			
+			print("RAN TESTS!")
+			
+			return true
+	)
 
 #func test() -> void:
 	#var B: Array = (range(0, 100)

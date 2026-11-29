@@ -8,12 +8,12 @@ var acc := PackedFloat64Array()
 
 func _ready() -> void:
 	pts.resize(3 * count)
+	pts.fill(0.0)
 	mask.resize(count / 64)
+	mask.fill(0)
+	
 	acc.resize(3)
 	acc.fill(0.0)
-	
-	pts.fill(0.0)
-	mask.fill(0)
 	
 	add_point(1,1,1)
 	add_point(2,2,2)
@@ -21,8 +21,8 @@ func _ready() -> void:
 func is_free(n: int) -> bool:
 	return not ( mask[n / 64] & (1 << n % 64) )
 
-func grow(ratio: float = 1.125) -> void:
-	count *= ratio
+func grow() -> void:
+	count = count + count >> 3 # count = count * 1.125
 	
 	pts.resize(3 * count)
 	mask.resize(count / 64)
