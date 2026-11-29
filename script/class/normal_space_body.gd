@@ -32,13 +32,12 @@ func _ready() -> void:
 			weapon_jitter.append(0.5)
 		elif child is Target:
 			child.real_pos = DoubleVector.from_vec3(child.global_position - global_position).add(real_trans.origin)
+			
 			target_idxs.append(Targets.add_target(child))
 			targets.append(child)
 	
 	self.hit.connect(func ():
 		queue_free())
-	target_idx = 0
-	#attack_target = Targets.target_target(0)
 
 var is_firing: bool = false
 var applied_wrench: PackedFloat64Array = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
@@ -48,6 +47,8 @@ func _process(_delta: float) -> void:
 		targets[i].real_pos.x = targets[i].global_position.x - global_position.x + real_trans.origin.x
 		targets[i].real_pos.y = targets[i].global_position.y - global_position.y + real_trans.origin.y
 		targets[i].real_pos.z = targets[i].global_position.z - global_position.z + real_trans.origin.z
+		
+		#print(targets[i].real_pos)
 	
 	#if scaled_clone:
 		#var real := real_trans.origin.divf(Globals.scale)
@@ -69,11 +70,12 @@ func _process(_delta: float) -> void:
 	
 	if weapons and target_idx != -1:
 		Targets.ontarget[target_idx] = false
-		print(attack_target)
+		#print(attack_target)
 	for w in weapons.size():
 		var weapon := weapons[w]
 		if target_idx != -1:
-			Targets.ontarget[target_idx] = Targets.ontarget[target_idx] || weapon.is_ontarget
+			Targets.ontarget[target_idx] = Targets.ontarget[target_idx] or weapon.is_ontarget
+			print(weapon.is_ontarget)
 		if is_firing == true:
 			if weapon.barrelvisbuf == false:
 				weapon.barrel_end.visible = false
@@ -87,7 +89,7 @@ func _process(_delta: float) -> void:
 					i += 1
 					weapon.barrel_end.visible = true
 					weapon.barrel_end.rotation.z = randf_range(-PI, PI)
-					weapon.target_ray.force_raycast_update()
+					#weapon.target_ray.force_raycast_update()
 					
 					#if weapon.target_ray.is_colliding():
 					var v := DoubleVector.from_vec3(-weapon.pivot.global_basis.z).scale(150.0).snappedf(1e-5)

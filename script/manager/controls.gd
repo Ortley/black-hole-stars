@@ -27,9 +27,11 @@ func _ready() -> void:
 	bvls_context = BVLS.Context.new(build_rcs_matrix(), lower, upper)
 
 func switch_target(t: int) -> void:
-	Targets.untarget_target(target.target_idx)
+	if target.target_idx != -1:
+		Targets.untarget_target(target.target_idx)
 	t %= Targets.list.size()
 	target.target_idx = t
+	Targets.target_target(t)
 
 var was_angular_velocity_low := true
 func _physics_process(delta: float) -> void:

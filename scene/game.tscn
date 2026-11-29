@@ -195,6 +195,9 @@ emission = Color(0.24115604, 0.24115604, 0.24115604, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ym5sv"]
 size = Vector3(54, 3, 12)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_e2qv1"]
+radius = 2.545
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5g16k"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_81276"]
@@ -927,6 +930,7 @@ transform = Transform3D(-0.2035172, 0.7570434, 0.62085986, -0.9420396, 0.0213431
 transform = Transform3D(-0.8877307, 0.45180655, -0.088345826, -0.22529201, -0.593717, -0.77249175, -0.4014691, -0.6658615, 0.62884927, 20.785812, 44.789764, 31.12576)
 
 [node name="Smartmobile" type="RigidBody3D" parent="World/Normal" unique_id=1007455145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0109863, 26.627737, -7.1253815)
 mass = 1000.0
 gravity_scale = 0.0
 center_of_mass_mode = 1
@@ -1265,8 +1269,15 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 
 script = ExtResource("6_ll5lq")
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
 
+[node name="Area3D" type="Area3D" parent="World/Normal/LargeMale/Target" unique_id=1157880708]
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/LargeMale/Target/Area3D" unique_id=1865269368]
+shape = SubResource("SphereShape3D_e2qv1")
+
 [node name="NormalSpaceBody2" type="RigidBody3D" parent="World/Normal" unique_id=1823520982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.538702, -7.1322722, -22.50491)
+collision_layer = 3
 angular_velocity = Vector3(0.20943952, 0.20943952, 0.20943952)
 script = ExtResource("1_5kiuu")
 metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
@@ -1284,13 +1295,6 @@ shape = SubResource("SphereShape3D_81276")
 [node name="Target" type="Node3D" parent="World/Normal/NormalSpaceBody2" unique_id=649352088]
 script = ExtResource("6_ll5lq")
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
-
-[node name="Area3D" type="Area3D" parent="World/Normal/LargeMale/Target" unique_id=1157880708]
-collision_layer = 3
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="World/Normal/LargeMale/Target/Area3D" unique_id=1936241988]
-transform = Transform3D(1.0000002, 0, 0, 0, 1.0000002, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("BoxShape3D_e2qv1")
 
 [node name="Scaled" type="CanvasLayer" parent="." unique_id=120549414]
 

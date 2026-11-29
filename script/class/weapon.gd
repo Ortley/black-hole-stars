@@ -21,21 +21,23 @@ var is_inline := false
 var is_ontarget := false
 
 var material: StandardMaterial3D
-var target_ray: RayCast3D
+#var target_ray: RayCast3D
 
 func _ready() -> void:
 	material = TURRET_GLOW.duplicate(true)
 	status.material_override = material
 	
-	target_ray = RayCast3D.new()
-	target_ray.collision_mask = 2
-	target_ray.target_position = Vector3.FORWARD * target_range
-	barrel_end.add_child(target_ray)
+	#target_ray = RayCast3D.new()
+	#target_ray.collision_mask = 2
+	#target_ray.target_position = Vector3.FORWARD * target_range
+	#barrel_end.add_child(target_ray)
 
 func _physics_process(delta: float) -> void:
 	if enable == false or has_target == false:
 		material.emission = Color.WHITE
 		return
+		
+	is_ontarget = true
 	
 	var a := target.normalized()
 	
@@ -47,6 +49,7 @@ func _physics_process(delta: float) -> void:
 			perp_axis = Vector3.RIGHT
 		a = Vector3.UP.rotated(perp_axis.normalized(), pivot_range)
 		is_ontarget = false
+		#print("rot too high %s" % theta)
 	
 	var dir := -pivot.basis.z
 	var dist := dir.angle_to(a)
@@ -56,24 +59,30 @@ func _physics_process(delta: float) -> void:
 	else:
 		dir = dir.slerp(a, delta * 1 / dist)
 		is_inline = false
+		#print("out of line")
 	
 	pivot.basis = Basis.looking_at(dir)
 	
-	if target.length() > target_range:
-		is_ontarget = false
-	else:
-		target_ray.force_raycast_update()
-		if target_ray.is_colliding():
-			is_ontarget = true
+	if is_ontarget == true:
+		if target.length() > target_range:
+			is_ontarget = false
+	#if target.length() > target_range:
+		#is_ontarget = false
+		#print("out of range")
+	#else:
+		#target_ray.force_raycast_update()
+		#if target_ray.is_colliding():
+			#is_ontarget = true
 	
 	if is_ontarget:
 		if is_inline:
 			material.emission = Color.GREEN
+			#print("saul good man")
 		else:
 			material.emission = Color.WHITE
 	else:
 		material.emission = Color.RED
 		
-	print("%s %s" % [is_ontarget, is_inline])
+	#print("%s %s" % [is_ontarget, is_inline])
 
 var barrelvisbuf := false

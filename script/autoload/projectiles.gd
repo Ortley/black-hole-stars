@@ -19,7 +19,7 @@ func _ready() -> void:
 func create(at: DoubleVector, global_basis: Basis, velocity: Vector3, mass: float, scale: float):
 	count += 1
 	positions.append(at.to_vec3())
-	bases.append(global_basis.rotated(Vector3.RIGHT, PI/2))
+	bases.append(global_basis.rotated(global_basis.x, PI/2))
 	velocities.append(velocity)
 	masses.append(mass)
 	scales.append(scale)
@@ -63,8 +63,8 @@ func move_and_bounce(i: int, delta: float, space: PhysicsDirectSpaceState3D) -> 
 		var ua := velocities[i] + normal * ( J / ma )
 		velocities[i] = ua
 		positions[i] = hit.position + absf(va.length() * delta - distance) * ua.normalized()
-		var b = Basis(Quaternion(Vector3.UP, ua.normalized()))
-		bases[i] = b
+		bases[i] = Basis.looking_at(ua)
+		bases[i] = bases[i].rotated(bases[i].x, PI/2.0)
 		
 		#multimesh.set_instance_transform(i, Transform3D(Basis(Quaternion(Vector3.UP, ua.normalized())), positions[i]))
 		
@@ -89,7 +89,7 @@ func move_and_bounce(i: int, delta: float, space: PhysicsDirectSpaceState3D) -> 
 
 
 func _physics_process(delta: float) -> void:
-	# NOTE: frame time goes throught the floor when using profiler!!!
+	# NOTE: frame time goes throught the roof when using profiler!!!
 	
 	if multimesh.instance_count != count:
 		multimesh.instance_count = count
