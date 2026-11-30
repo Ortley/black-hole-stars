@@ -1,0 +1,10 @@
+[gd_resource type="Environment" format=3 uid="uid://vnjvocn1faw4"]
+
+[ext_resource type="Sky" uid="uid://bstsml4siouha" path="res://res/sky/space.tres" id="1_lhq6b"]
+
+[resource]
+background_mode = 2
+sky = ExtResource("1_lhq6b")
+ambient_light_color = Color(0.32544088, 0.3254409, 0.32544088, 1)
+tonemap_mode = 2
+glow_enabled = true

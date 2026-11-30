@@ -1,0 +1,109 @@
+[gd_resource type="Sky" format=3 uid="uid://f3jtk4sx5d1m"]
+
+[sub_resource type="Shader" id="Shader_afm41"]
+code = "
+// NOTE: Shader automatically converted from Godot Engine 4.6.3.stable's ProceduralSkyMaterial.
+
+shader_type sky;
+render_mode use_debanding;
+
+uniform sampler2D voronoi;
+uniform sampler2D falloff;
+uniform sampler2D tint;
+uniform sampler2D moon;
+
+uniform vec4 sky_top_color : source_color = vec4(0.385, 0.454, 0.55, 1.0);
+uniform vec4 sky_horizon_color : source_color = vec4(0.646, 0.656, 0.67, 1.0);
+uniform float inv_sky_curve : hint_range(1, 100) = 4.0;
+uniform vec4 ground_bottom_color : source_color = vec4(0.2, 0.169, 0.133, 1.0);
+uniform vec4 ground_horizon_color : source_color = vec4(0.646, 0.656, 0.67, 1.0);
+uniform float inv_ground_curve : hint_range(1, 100) = 30.0;
+uniform float sun_angle_max = 0.877;
+uniform float inv_sun_curve : hint_range(1, 100) = 22.78;
+uniform float exposure : hint_range(0, 128) = 1.0;
+
+uniform sampler2D sky_cover : filter_linear, source_color, hint_default_black;
+uniform vec4 sky_cover_modulate : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+
+void sky() {
+	float v_angle = clamp(EYEDIR.y, -1.0, 1.0);
+	vec3 sky = mix(sky_top_color.rgb, sky_horizon_color.rgb, clamp(pow(1.0 - v_angle, inv_sky_curve), 0.0, 1.0));
+	bool in_sun = false;
+	if (LIGHT0_ENABLED) {
+		float sun_angle = dot(LIGHT0_DIRECTION, EYEDIR);
+		float sun_size = cos(LIGHT0_SIZE);
+		vec3 l0_col = texture(moon, vec2((sun_angle - sun_size) / (1.0-sun_angle_max),0)).rgb;
+		if (sun_angle > sun_size) {
+			sky = l0_col;
+			in_sun = true;
+		} else if (sun_angle > sun_angle_max) {
+			in_sun = true;
+			float c2 = (sun_size - sun_angle) / (sun_size - sun_angle_max);
+			sky = mix(sky, l0_col, 1);
+		}
+	}
+	
+	vec3 ground = mix(ground_bottom_color.rgb, ground_horizon_color.rgb, clamp(pow(1.0 + v_angle, inv_ground_curve), 0.0, 1.0));
+	
+	COLOR = mix(ground, sky, step(0.0, EYEDIR.y)) * exposure;
+	if (in_sun == false) {
+		COLOR += texture(voronoi, EYEDIR.xz).rgb * texture(falloff, vec2(v_angle, 0)).r * texture(tint, EYEDIR.xz).rgb;
+	}
+	
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_iglqp"]
+offsets = PackedFloat32Array(0.17197452, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dskgn"]
+gradient = SubResource("Gradient_iglqp")
+
+[sub_resource type="Gradient" id="Gradient_dskgn"]
+offsets = PackedFloat32Array(0, 0.68622446)
+colors = PackedColorArray(0.24719203, 0.24719185, 0.24719188, 1, 0.6651961, 0.6651961, 0.66519606, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cb7ku"]
+gradient = SubResource("Gradient_dskgn")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dskgn"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cb7ku"]
+noise = SubResource("FastNoiseLite_dskgn")
+as_normal_map = true
+
+[sub_resource type="Gradient" id="Gradient_afm41"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.0127551025)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iglqp"]
+noise_type = 2
+seed = 151
+frequency = 0.0275
+fractal_type = 0
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dskgn"]
+noise = SubResource("FastNoiseLite_iglqp")
+color_ramp = SubResource("Gradient_afm41")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iglqp"]
+shader = SubResource("Shader_afm41")
+shader_parameter/voronoi = SubResource("NoiseTexture2D_dskgn")
+shader_parameter/falloff = SubResource("GradientTexture1D_dskgn")
+shader_parameter/tint = SubResource("NoiseTexture2D_cb7ku")
+shader_parameter/moon = SubResource("GradientTexture1D_cb7ku")
+shader_parameter/sky_top_color = Color(0.0039046665, 0.0058385227, 0.0092331385, 1)
+shader_parameter/sky_horizon_color = Color(0.11911907, 0.14063123, 0.18951672, 1)
+shader_parameter/inv_sky_curve = 3.999999841054287
+shader_parameter/ground_bottom_color = Color(0, 0, 0, 1)
+shader_parameter/ground_horizon_color = Color(0.11764706, 0.14117648, 0.1882353, 1)
+shader_parameter/inv_ground_curve = 30.000000670552268
+shader_parameter/sun_angle_max = 0.995
+shader_parameter/inv_sun_curve = 22.782017
+shader_parameter/exposure = 1.0
+shader_parameter/sky_cover_modulate = Color(1, 1, 1, 1)
+
+[resource]
+sky_material = SubResource("ShaderMaterial_iglqp")

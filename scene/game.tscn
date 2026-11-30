@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bqgm1h2l0q1se"]
 
+[ext_resource type="Sky" uid="uid://bstsml4siouha" path="res://res/sky/space.tres" id="1_0lu6w"]
 [ext_resource type="Script" uid="uid://bam1jhwo5dvuo" path="res://script/class/normal_space_body.gd" id="1_5kiuu"]
 [ext_resource type="Script" uid="uid://ypunvoqwx5df" path="res://script/manager/space.gd" id="1_dbls1"]
 [ext_resource type="PackedScene" uid="uid://cipis777hf8e7" path="res://res/parts/rcs/orth_4_horn.tscn" id="3_p1ry8"]
@@ -16,58 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://ypfrywcwd27i" path="res://res/parts/rcs/2_horn.tscn" id="10_81276"]
 [ext_resource type="Script" uid="uid://wo6h18vi3xjm" path="res://script/class/controller/aggressor.gd" id="14_ve786"]
 
-[sub_resource type="Shader" id="Shader_p1ry8"]
-code = "
-// NOTE: Shader automatically converted from Godot Engine 4.6.3.stable's ProceduralSkyMaterial.
-
-shader_type sky;
-render_mode use_debanding;
-
-uniform float star_density;
-uniform float star_brightness;
-uniform vec3 star_color: source_color;
-
-float hash(vec3 p) {
-	p = fract(p * 0.1031);
-	p += dot(p, p.zyx + 31.32);
-	return fract((p.x + p.y) * p.z);
-}
-
-void sky() {
-	
-	vec3 dir = EYEDIR;
-	float cos_theta = dot(dir, LIGHT0_DIRECTION);
-	float sun_disc = smoothstep(0.99, 0.992, cos_theta);
-	vec3 final_sun = sun_disc * star_color;
-	
-	vec3 star_grid = floor(dir * 200.0 * star_density);
-	float star_noise = hash(star_grid);
-	vec3 stars = vec3(0.0);
-	
-	if (star_noise > 0.995) {
-		float star_intensity = pow(hash(star_grid + 0.5), 10.0) * star_brightness;
-		stars = vec3(star_intensity);
-	}
-	
-	stars *= (1.0 - sun_disc);
-	
-	COLOR = final_sun + stars;
-	
-}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xlg7c"]
-shader = SubResource("Shader_p1ry8")
-shader_parameter/star_density = 0.69
-shader_parameter/star_brightness = 5.83
-shader_parameter/star_color = Color(0.6627451, 1, 1, 1)
-
-[sub_resource type="Sky" id="Sky_5kiuu"]
-sky_material = SubResource("ShaderMaterial_xlg7c")
-
 [sub_resource type="Environment" id="Environment_dbls1"]
 background_mode = 2
-sky = SubResource("Sky_5kiuu")
+sky = ExtResource("1_0lu6w")
 ambient_light_color = Color(0.16565639, 0.16565642, 0.16565639, 1)
 ambient_light_sky_contribution = 0.98
 

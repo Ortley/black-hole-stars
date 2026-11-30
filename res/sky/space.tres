@@ -1,0 +1,50 @@
+[gd_resource type="Sky" format=3 uid="uid://bstsml4siouha"]
+
+[sub_resource type="Shader" id="Shader_p1ry8"]
+code = "
+// NOTE: Shader automatically converted from Godot Engine 4.6.3.stable's ProceduralSkyMaterial.
+
+shader_type sky;
+render_mode use_debanding;
+
+uniform float star_density;
+uniform float star_brightness;
+uniform vec3 star_color: source_color;
+
+float hash(vec3 p) {
+	p = fract(p * 0.1031);
+	p += dot(p, p.zyx + 31.32);
+	return fract((p.x + p.y) * p.z);
+}
+
+void sky() {
+	
+	vec3 dir = EYEDIR;
+	float cos_theta = dot(dir, LIGHT0_DIRECTION);
+	float sun_disc = smoothstep(0.99, 0.992, cos_theta);
+	vec3 final_sun = sun_disc * star_color;
+	
+	vec3 star_grid = floor(dir * 200.0 * star_density);
+	float star_noise = hash(star_grid);
+	vec3 stars = vec3(0.0);
+	
+	if (star_noise > 0.995) {
+		float star_intensity = pow(hash(star_grid + 0.5), 10.0) * star_brightness;
+		stars = vec3(star_intensity);
+	}
+	
+	stars *= (1.0 - sun_disc);
+	
+	COLOR = final_sun + stars;
+	
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xlg7c"]
+shader = SubResource("Shader_p1ry8")
+shader_parameter/star_density = 0.69
+shader_parameter/star_brightness = 5.83
+shader_parameter/star_color = Color(0.6627451, 1, 1, 1)
+
+[resource]
+sky_material = SubResource("ShaderMaterial_xlg7c")
