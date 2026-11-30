@@ -63,9 +63,13 @@ func _process(_delta: float) -> void:
 		var channels := [play_button.position.x, credits_button.position.x, quit_button.position.x]
 		var future := [0.0, 0.0, 0.0]
 		
-		future[0] = 1.0 / 3.0 - absf(p.y - 1.0 / 6.0) * 3.0 / 2.0
-		future[1] = 1.0 / 3.0 - absf(p.y - 3.0 / 6.0) * 3.0 / 2.0
-		future[2] = 1.0 / 3.0 - absf(p.y - 5.0 / 6.0) * 3.0 / 2.0
+		if quit_button.visible:
+			future[0] = 1.0 / 3.0 - absf(p.y - 1.0 / 6.0) * 3.0 / 2.0
+			future[1] = 1.0 / 3.0 - absf(p.y - 3.0 / 6.0) * 3.0 / 2.0
+			future[2] = 1.0 / 3.0 - absf(p.y - 5.0 / 6.0) * 3.0 / 2.0
+		else:
+			future[0] = 1.0 / 2.0 - absf(p.y - 1.0 / 4.0) * 3.0 / 2.0
+			future[1] = 1.0 / 2.0 - absf(p.y - 3.0 / 4.0) * 3.0 / 2.0
 		
 		future = (future.map(func (x): return clampf(3.0 * x, 0.0, 1.0))
 			.map(func (x): return x * clampf(4 - 6 * absf(p.x - 0.5), 0.0, 1.0))
