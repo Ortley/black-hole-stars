@@ -1828,7 +1828,7 @@ target = NodePath("../World/Normal/Smartmobile")
 
 [node name="SpinnerController" type="Node" parent="." unique_id=1647799948 node_paths=PackedStringArray("target")]
 script = ExtResource("9_5g16k")
-axis = Vector3(0, 1, 0)
+axis = Vector3(1, 1, 0)
 target = NodePath("../World/Normal/Spinner")
 
 [node name="AggressorController" type="Node" parent="." unique_id=150570393 node_paths=PackedStringArray("target")]

@@ -75,11 +75,7 @@ func _process(_delta: float) -> void:
 			.map(func (x): return x * clampf(4 - 6 * absf(p.x - 0.5), 0.0, 1.0))
 			.map(func (x): return x * 10))
 		
-		
 		channels = future
-		#for i in 3:
-		#	channels[i] = 5 * clampf(3.0 * future[i], 0.0, 1.0)
-		
 		play_button.position.x = channels[0]
 		credits_button.position.x = channels[1]
 		quit_button.position.x = channels[2]

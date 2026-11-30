@@ -211,6 +211,13 @@ fill = 1
 fill_from = Vector2(1, 0)
 fill_to = Vector2(0, 1)
 
+[sub_resource type="GDScript" id="GDScript_f12s3"]
+script/source = "extends RichTextLabel
+
+func _ready() -> void:
+	text = text % [ OS.get_name(), ProjectSettings.get_setting(\"application/config/version\") ]
+"
+
 [sub_resource type="Animation" id="Animation_iglqp"]
 length = 0.033333335
 tracks/0/type = "value"
@@ -615,7 +622,6 @@ custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
 [node name="Credits" type="PanelContainer" parent="UI/Screen/MarginContainer/Control/HBoxContainer" unique_id=1728837162]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -690,6 +696,21 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("1_dskgn")
 text = "Yes"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/Screen" unique_id=1556153176]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("1_dskgn")
+text = "%s %s "
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 2
+script = SubResource("GDScript_f12s3")
 
 [node name="Loading" type="CanvasLayer" parent="." unique_id=1333037889]
 layer = 1001
