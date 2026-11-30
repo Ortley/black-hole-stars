@@ -54,6 +54,9 @@ func distance_squared(to: DoubleVector) -> float:
 	return diff.length_squared()
 
 
+func dot(rhs: DoubleVector) -> float:
+	return x * rhs.x + y * rhs.y + z * rhs.z
+
 func cross(rhs: DoubleVector) -> DoubleVector:
 	return DoubleVector.new(y * rhs.z - z * rhs.y,
 							z * rhs.x - x * rhs.z,

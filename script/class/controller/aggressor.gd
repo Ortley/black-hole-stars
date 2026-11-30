@@ -1,11 +1,14 @@
 extends ShipController
 
-var pd_controller := SpringController.new(1.9, 3)
+var pd_controller := SpringController.new(1.9, 1.65)
 
 func _ready() -> void:
 	target.target_idx = 1
 	
 	super()
+	
+	await get_tree().create_timer(0.3).timeout
+	target.start_firing()
 
 func _get_target_col() -> PackedFloat64Array:
 	var relative_target := DoubleVector.from_vec3(
@@ -16,20 +19,45 @@ func _get_target_col() -> PackedFloat64Array:
 	var weapon_relative: Array[DoubleVector] = []
 	weapon_relative.resize(target.weapons.size())
 	for i in target.weapons.size():
-		weapon_relative[i] = relative_target.sub(target.weapons[i].local_transform.origin)
+		weapon_relative[i] = relative_target.sub(target.real_trans.origin)
 	
-	var min_i := 1
 	
-	var axis := target.weapons[min_i].local_transform.basis.y.cross(weapon_relative[min_i].normalized())
-	var angle := asin(axis.length())
-	if angle < 1e-5:
-		axis = target.weapons[min_i].local_transform.basis.x
-	axis = axis.normalized()
+	# rotation R
+	# p -> Rp
+	# u -> Ru
+	# straight line from p to t
+	# t  = Rp + k * Ru = R( p + ku ) = Rv
+	# v = p + ku
+	# t = Rv
+	# rotation doesnt affect length therefore
+	# |t| = |v| = |p + ku|
+	# (t.t) = (v.v)
+	#       (v.v) = (p+ku) . (p+ku)
+	#             = p.p + 2k * p.u + kk * u.u
+	# |t|2 = |v|2 = p.p + 2 (p.u) * k + kk
+	# k^2 + 2k (p.u) + (|p|2 - |t|2) = 0
+	# k = -2p.u pm sqrt((2p.u)2 - 4(|p|2 - |t|2)) / 2
+	#   = -2p.u pm sqrt(4(p.u)^2 - 4(|p|2 - |t|2)) / 2
+	# k = -p.u pm sqrt((p.u)2 - |p|2 + |t|2) yay oh wow ayy
+	# 
+	# 
+	# t = R(p + ku)
 	
-	var local_angular_velocity = target.quaternion.inverse() * target.angular_velocity
-	var act := pd_controller.pd_activation(angle, local_angular_velocity.length() * local_angular_velocity.normalized().dot(axis.to_vec3())) as float
+	var p := target.weapons[1].local_transform.origin
+	var u := target.weapons[1].local_transform.basis.y.scale(-1.0)
+	var t := relative_target
 	
-	var torque := axis.to_vec3() * act
+	var pu := p.dot(u)
+	var k := -pu + sqrt(pu * pu - p.dot(p) + t.dot(t) )
+	
+	var R := (Quaternion(p.add(u.scale(k)).to_vec3().normalized(), t.to_vec3().normalized()))
+	
+	var r = R.get_euler()
+	
+	var local_angular_velocity := target.global_basis.inverse() * target.angular_velocity
+	
+	
+	var torque: Vector3 = -pd_controller.pd_activation(r, local_angular_velocity)
 	
 	torque *= target.mass
 	

@@ -1404,18 +1404,15 @@ transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, -
 
 [node name="TurretMk1" parent="World/Normal/Aggressor" unique_id=1595779325 instance=ExtResource("5_qpk70")]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1, 0, -3)
-enable = false
 
 [node name="TurretMk2" parent="World/Normal/Aggressor" unique_id=350962073 instance=ExtResource("5_qpk70")]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1, 0, 3)
 
 [node name="TurretMk3" parent="World/Normal/Aggressor" unique_id=1114612098 instance=ExtResource("5_qpk70")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1, 0, 3)
-enable = false
 
 [node name="TurretMk4" parent="World/Normal/Aggressor" unique_id=1693089280 instance=ExtResource("5_qpk70")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1, 0, -3)
-enable = false
 
 [node name="Scaled" type="CanvasLayer" parent="." unique_id=120549414]
 

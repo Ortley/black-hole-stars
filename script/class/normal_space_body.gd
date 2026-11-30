@@ -77,6 +77,8 @@ func _process(delta: float) -> void:
 	#if weapon_intervals: print(weapon_times)
 	for w in weapons.size():
 		var weapon := weapons[w]
+		if weapon.enable == false:
+			return
 		if has_target_perms and target_idx != -1:
 			Targets.ontarget[target_idx] = Targets.ontarget[target_idx] or weapon.is_ontarget
 		
@@ -84,6 +86,7 @@ func _process(delta: float) -> void:
 		if is_firing == false:
 			weapon_times[w] = maxf(weapon_times[w], 0.0)
 		if is_firing == true:
+			weapon_times[w] = maxf(weapon_times[w], -delta - weapon_intervals[w])
 			if weapon.barrelvisbuf == false:
 				weapon.barrel_end.visible = false
 			weapon.barrelvisbuf = false
@@ -115,6 +118,7 @@ func _process(delta: float) -> void:
 					Util.pf64_add(applied_wrench, DoubleVector.get_wrench(DoubleVector.from_vec3(force), DoubleVector.from_vec3(offset)))
 					weapon_times[w] += weapon_intervals[w] * (1 + (randf() - 0.5) * weapon_jitter[w])
 					SignalBus.weapon_fired.emit()
+				print("n", i)
 
 	if is_firing == false:
 		for weapon in weapons:
