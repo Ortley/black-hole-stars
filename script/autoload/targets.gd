@@ -6,6 +6,7 @@ const ONTARGET_OVERLAY = preload("uid://cgfk2ouwi3w0y")
 
 var list: Array[DoubleVector] = []
 var mask: Array[bool] = []
+var visible: Array[bool] = []
 var lane: PackedInt64Array = []
 var ontarget: Array[bool] = []
 
@@ -52,7 +53,7 @@ func _physics_process(delta: float) -> void:
 	var untargetted_count := 0
 	var origin := Globals.origin.to_vec3()
 	for i in list.size():
-		if mask[i] == false:
+		if mask[i] == false or visible[i] == false:
 			continue
 		#untargetted_mm.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, list[i].to_vec3()))
 		if ontarget[i] == true:
@@ -83,6 +84,7 @@ func add_target(t: Target) -> int:
 	if free_count == 0:
 		list.append(t.real_pos)
 		mask.append(true)
+		visible.append(t.visible2)
 		lane.append(0)
 		ontarget.append(false)
 		untargetted_mm.multimesh.instance_count = list.size()
@@ -93,6 +95,7 @@ func add_target(t: Target) -> int:
 		idx = mask.find(false, lowest_free)
 		list[idx] = t.real_pos
 		mask[idx] = true
+		visible[idx] = true
 		lane[idx] = 0
 		ontarget[idx] = false
 		

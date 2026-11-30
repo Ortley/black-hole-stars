@@ -3,7 +3,7 @@ extends ShipController
 var pd_controller := SpringController.new(1.9, 1.65)
 
 func _ready() -> void:
-	target.target_idx = 1
+	target.target_idx = 0
 	
 	super()
 	
