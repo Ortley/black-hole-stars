@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://dcsuulrfat5wt" path="res://res/parts/thruster/big_john.tscn" id="8_sng2h"]
 [ext_resource type="Script" uid="uid://hunlfgjiv23o" path="res://script/class/controller/spinner.gd" id="9_5g16k"]
 [ext_resource type="FontFile" uid="uid://djvbd3ort6sgb" path="res://res/font/px_univga.ttf" id="9_ym5sv"]
+[ext_resource type="PackedScene" uid="uid://ypfrywcwd27i" path="res://res/parts/rcs/2_horn.tscn" id="10_81276"]
+[ext_resource type="Script" uid="uid://wo6h18vi3xjm" path="res://script/class/controller/aggressor.gd" id="14_ve786"]
 
 [sub_resource type="Shader" id="Shader_p1ry8"]
 code = "
@@ -205,6 +207,12 @@ radius = 2.545
 radius = 4.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e2qv1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7fr43"]
+size = Vector3(1, 1, 8)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7fr43"]
+radius = 1.3000001
 
 [sub_resource type="Environment" id="Environment_17rxn"]
 ambient_light_source = 2
@@ -1334,10 +1342,80 @@ shape = SubResource("BoxShape3D_e2qv1")
 script = ExtResource("6_ll5lq")
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
 
-[node name="SpinnerController" type="Node" parent="World/Normal" unique_id=1647799948 node_paths=PackedStringArray("target")]
-script = ExtResource("9_5g16k")
-axis = Vector3(0, 1, 0)
-target = NodePath("../Spinner")
+[node name="Aggressor" type="RigidBody3D" parent="World/Normal" unique_id=217070049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2790575, -15.509832)
+mass = 1000.0
+script = ExtResource("1_5kiuu")
+metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="World/Normal/Aggressor" unique_id=1598453173]
+layers = 2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/Normal/Aggressor/CSGCombiner3D" unique_id=1399017942]
+size = Vector3(1, 1, 6)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="World/Normal/Aggressor/CSGCombiner3D" unique_id=360471487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+radius = 2.0
+radial_segments = 4
+rings = 2
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="World/Normal/Aggressor/CSGCombiner3D" unique_id=1212860495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+radius = 2.0
+radial_segments = 4
+rings = 2
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World/Normal/Aggressor/CSGCombiner3D" unique_id=1587483959]
+operation = 1
+size = Vector3(2, 2, 8)
+
+[node name="2Horn" parent="World/Normal/Aggressor" unique_id=1538292290 instance=ExtResource("10_81276")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.5, 0)
+
+[node name="2Horn2" parent="World/Normal/Aggressor" unique_id=1111106765 instance=ExtResource("10_81276")]
+transform = Transform3D(-4.371139e-08, 0, -1, 8.742278e-08, -1, -3.821371e-15, -1, -8.742278e-08, 4.371139e-08, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/Aggressor" unique_id=1248208919]
+shape = SubResource("BoxShape3D_7fr43")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="World/Normal/Aggressor" unique_id=1809742235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+shape = SubResource("SphereShape3D_7fr43")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="World/Normal/Aggressor" unique_id=1402712274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+shape = SubResource("SphereShape3D_7fr43")
+
+[node name="Raptor" parent="World/Normal/Aggressor" unique_id=1653957410 instance=ExtResource("3_xlg7c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.6000004)
+
+[node name="Orth4Horn" parent="World/Normal/Aggressor" unique_id=1734837949 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+
+[node name="Orth4Horn2" parent="World/Normal/Aggressor" unique_id=2086777004 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+
+[node name="Orth4Horn3" parent="World/Normal/Aggressor" unique_id=1500938143 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, -1, 3)
+
+[node name="Orth4Horn4" parent="World/Normal/Aggressor" unique_id=654173369 instance=ExtResource("3_p1ry8")]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, -1, -3)
+
+[node name="TurretMk1" parent="World/Normal/Aggressor" unique_id=1595779325 instance=ExtResource("5_qpk70")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1, 0, -3)
+enable = false
+
+[node name="TurretMk2" parent="World/Normal/Aggressor" unique_id=350962073 instance=ExtResource("5_qpk70")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1, 0, 3)
+
+[node name="TurretMk3" parent="World/Normal/Aggressor" unique_id=1114612098 instance=ExtResource("5_qpk70")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1, 0, 3)
+enable = false
+
+[node name="TurretMk4" parent="World/Normal/Aggressor" unique_id=1693089280 instance=ExtResource("5_qpk70")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1, 0, -3)
+enable = false
 
 [node name="Scaled" type="CanvasLayer" parent="." unique_id=120549414]
 
@@ -1784,6 +1862,15 @@ script = SubResource("GDScript_0lu6w")
 [node name="ControlsManager" type="Node" parent="." unique_id=547705595 node_paths=PackedStringArray("target")]
 script = ExtResource("5_p1ry8")
 target = NodePath("../World/Normal/Smartmobile")
+
+[node name="SpinnerController" type="Node" parent="." unique_id=1647799948 node_paths=PackedStringArray("target")]
+script = ExtResource("9_5g16k")
+axis = Vector3(0, 1, 0)
+target = NodePath("../World/Normal/Spinner")
+
+[node name="AggressorController" type="Node" parent="." unique_id=150570393 node_paths=PackedStringArray("target")]
+script = ExtResource("14_ve786")
+target = NodePath("../World/Normal/Aggressor")
 
 [node name="SpaceManager" type="Node" parent="." unique_id=1650619175 node_paths=PackedStringArray("target")]
 script = ExtResource("1_dbls1")

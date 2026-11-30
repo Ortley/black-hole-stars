@@ -47,6 +47,7 @@ func create(at: DoubleVector, global_basis: Basis, velocity: Vector3, mass: floa
 		velocities[idx] = velocity
 		masses[idx] = mass
 		scales[idx] = scale
+
 func free_p(idx: int) -> void:
 	mask[idx] = false
 	lowest_free = mini(lowest_free, idx)

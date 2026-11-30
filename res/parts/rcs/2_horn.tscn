@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ypfrywcwd27i"]
+
+[ext_resource type="PackedScene" uid="uid://dgq7pimmpmekr" path="res://res/parts/rcs/mono.tscn" id="1_pc5ot"]
+
+[node name="2Horn" type="Node3D" unique_id=1538292290]
+
+[node name="Thruster" parent="." unique_id=927994817 instance=ExtResource("1_pc5ot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.1)
+
+[node name="Thruster2" parent="." unique_id=1940417134 instance=ExtResource("1_pc5ot")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.05, 0.1)
+magnitude = 150.0
+usage = 150.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2065814462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+size = Vector3(0.15, 0.1, 0.2)

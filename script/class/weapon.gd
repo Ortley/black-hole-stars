@@ -15,6 +15,8 @@ const TURRET_GLOW = preload("uid://3pf6suua74bp")
 @onready var barrel_end: Node3D = $Pivot/BarrelEnd
 @onready var status: GeometryInstance3D = $Pivot/CSGBox3D
 
+@onready var local_transform: DoubleTransform
+
 var has_target: bool = false
 var target := Vector3.FORWARD
 var is_inline := false
@@ -27,10 +29,14 @@ func _ready() -> void:
 	material = TURRET_GLOW.duplicate(true)
 	status.material_override = material
 	
-	#target_ray = RayCast3D.new()
-	#target_ray.collision_mask = 2
-	#target_ray.target_position = Vector3.FORWARD * target_range
-	#barrel_end.add_child(target_ray)
+	var parent: Node = get_parent()
+	while parent != null and parent is not NormalSpaceBody:
+		parent = parent.get_parent()
+	if parent is NormalSpaceBody:
+		local_transform = DoubleTransform.new()
+		local_transform.origin = DoubleVector.from_vec3(parent.to_local(global_position))
+		local_transform.basis = DoubleBasis.from_basis(parent.global_basis.inverse() * global_basis)
+
 
 func _physics_process(delta: float) -> void:
 	if enable == false or has_target == false:

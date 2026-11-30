@@ -82,3 +82,7 @@ static func get_wrench(force: DoubleVector, offset: DoubleVector) -> PackedFloat
 		(force.x), (force.y), (force.z), 
 		(torque.x), (torque.y), (torque.z)
 	]
+
+func normalized() -> DoubleVector:
+	var l := self.length()
+	return DoubleVector.new(x / l, y / l, z / l)

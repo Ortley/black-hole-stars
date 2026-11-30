@@ -16,6 +16,8 @@ var target_idx := -1
 var targets: Array[Target] = []
 var target_idxs: Array[int] = []
 
+var has_target_perms := false
+
 var scaled_clone: Node3D
 func _ready() -> void:
 	can_sleep = false
@@ -68,14 +70,14 @@ func _process(delta: float) -> void:
 		weapon.has_target = true
 		weapon.target = weapon.to_local(global)
 	
-	if weapons and target_idx != -1:
+	if has_target_perms and weapons and target_idx != -1:
 		Targets.ontarget[target_idx] = false
 		#print(attack_target)
 	
 	#if weapon_intervals: print(weapon_times)
 	for w in weapons.size():
 		var weapon := weapons[w]
-		if target_idx != -1:
+		if has_target_perms and target_idx != -1:
 			Targets.ontarget[target_idx] = Targets.ontarget[target_idx] or weapon.is_ontarget
 		
 		weapon_times[w] -= delta
