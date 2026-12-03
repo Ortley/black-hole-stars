@@ -118,7 +118,7 @@ func _process(delta: float) -> void:
 					Util.pf64_add(applied_wrench, DoubleVector.get_wrench(DoubleVector.from_vec3(force), DoubleVector.from_vec3(offset)))
 					weapon_times[w] += weapon_intervals[w] * (1 + (randf() - 0.5) * weapon_jitter[w])
 					SignalBus.weapon_fired.emit()
-				print("n", i)
+				#print("n", i)
 
 	if is_firing == false:
 		for weapon in weapons:
