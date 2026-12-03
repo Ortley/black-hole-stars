@@ -31,15 +31,15 @@ radius = 0.06
 height = 3.0
 sides = 16
 
-[node name="CSGBox3D" type="CSGCombiner3D" parent="Pivot" unique_id=1856487179]
+[node name="Status" type="CSGCombiner3D" parent="Pivot" unique_id=1856487179]
 transform = Transform3D(0.75, 0, 0, 0, 1.299, 0, 0, 0, 1, 0, -0.04, 0)
 layers = 2
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Pivot/CSGBox3D" unique_id=282118901]
+[node name="CSGBox3D" type="CSGBox3D" parent="Pivot/Status" unique_id=282118901]
 transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, -1.5)
 size = Vector3(0.13, 0.13, 2.9)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Pivot/CSGBox3D" unique_id=502663726]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Pivot/Status" unique_id=502663726]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, -0.1, -1.5)
 operation = 2
 size = Vector3(0.2, 0.2, 2.9)
@@ -78,3 +78,7 @@ transform = Transform3D(0.09401931, -1.488994e-09, -0.10219264, 1.4889942e-09, 0
 layers = 2
 radial_segments = 4
 rings = 2
+
+[node name="PivotHome" type="Marker3D" parent="." unique_id=1940732109]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.3, 0)
+gizmo_extents = 2.0

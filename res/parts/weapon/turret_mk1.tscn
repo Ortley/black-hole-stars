@@ -13,7 +13,7 @@ rings = 8
 [node name="TurretMk1" type="Node3D" unique_id=2054260857]
 script = ExtResource("1_tqxdh")
 target_range = 150.0
-pivot_range = 1.257
+pivot_range = 1.2570000000000001
 rpm = 7500.0
 projectile_mass = 0.127
 metadata/_custom_type_script = "uid://cbjstbhhmnuuv"
@@ -72,8 +72,12 @@ layers = 2
 radius = 0.05
 height = 1.0
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Pivot" unique_id=1007710854]
+[node name="Status" type="CSGBox3D" parent="Pivot" unique_id=1007710854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
 layers = 2
 size = Vector3(0.02, 0.105, 0.8)
 material = ExtResource("2_1yglc")
+
+[node name="PivotHome" type="Marker3D" parent="." unique_id=454899181]
+transform = Transform3D(1, 0, 0, 0, -2.9802322e-08, -1, 0, 1, -2.9802322e-08, 0, 0.2, 0)
+gizmo_extents = 2.0

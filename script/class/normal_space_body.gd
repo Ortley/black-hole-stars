@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 	for w in weapons.size():
 		var weapon := weapons[w]
 		if weapon.enable == false:
-			return
+			continue
 		if has_target_perms and target_idx != -1:
 			Targets.ontarget[target_idx] = Targets.ontarget[target_idx] or weapon.is_ontarget
 		
@@ -111,7 +111,6 @@ func _process(delta: float) -> void:
 						weapon.projectile_mass, 
 						weapon.projectile_scale
 						)
-					
 					var force := weapon.projectile_mass * -v.to_vec3()
 					var offset := weapon.barrel_end.global_position - global_position
 					apply_impulse(force, offset)

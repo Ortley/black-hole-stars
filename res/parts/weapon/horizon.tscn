@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://88ghdpt54s2o"]
+
+[ext_resource type="Script" uid="uid://cbjstbhhmnuuv" path="res://script/class/weapon.gd" id="1_thn4m"]
+
+[node name="Horizon" type="Node3D" unique_id=18789745]
+script = ExtResource("1_thn4m")
+pivot_range = 0.628
+rpm = 600.0
+projectile_scale = 4.0
+projectile_mass = 50.0
+metadata/_custom_type_script = "uid://cbjstbhhmnuuv"
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1436361564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+layers = 2
+radius = 0.25
+height = 0.2
+
+[node name="PivotHome" type="Marker3D" parent="." unique_id=1136802168]
+transform = Transform3D(1, 0, 0, 0, 0.819152, -0.57357645, 0, 0.57357645, 0.819152, 0, 0.3, 0.1)
+gizmo_extents = 2.0
+
+[node name="Pivot" type="Node3D" parent="." unique_id=655826780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Pivot" unique_id=400900370]
+layers = 2
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Pivot/CSGCombiner3D" unique_id=1918587467]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.4901161e-08, -1.2)
+radius = 0.06
+height = 2.4
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Pivot/CSGCombiner3D" unique_id=2027363505]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.4901161e-08, -1.2)
+radius = 0.09
+height = 0.2
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Pivot/CSGCombiner3D" unique_id=203198128]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.4901161e-08, -2.3250003)
+radius = 0.11
+height = 0.15
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Pivot/CSGCombiner3D" unique_id=1107762332]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -2.9802322e-08, -2.3374999)
+operation = 2
+radius = 0.045
+height = 0.425
+
+[node name="BarrelEnd" type="Node3D" parent="Pivot" unique_id=599138481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.4)
+
+[node name="Status" type="CSGCombiner3D" parent="Pivot" unique_id=1733284630]
+layers = 2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Pivot/Status" unique_id=1908579691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.15)
+size = Vector3(0.01, 0.13, 2.3)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Pivot" unique_id=1409285356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09999998, 0.050000004)
+size = Vector3(0.3, 0.2, 0.2)

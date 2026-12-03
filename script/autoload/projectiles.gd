@@ -134,7 +134,6 @@ func _physics_process(delta: float) -> void:
 		multimesh.instance_count = count - free_count
 	
 	var space := get_world_3d().direct_space_state
-	print(delta)
 	for i in count:
 		if mask[i] == true:
 			move_and_bounce(i, delta, space)

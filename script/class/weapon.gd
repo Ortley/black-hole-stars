@@ -13,7 +13,8 @@ const TURRET_GLOW = preload("uid://3pf6suua74bp")
 
 @onready var pivot: Node3D = $Pivot
 @onready var barrel_end: Node3D = $Pivot/BarrelEnd
-@onready var status: GeometryInstance3D = $Pivot/CSGBox3D
+@onready var pivot_home: Marker3D = $PivotHome
+@onready var status: GeometryInstance3D = $Pivot/Status
 
 @onready var local_transform: DoubleTransform
 
@@ -45,19 +46,20 @@ func _physics_process(delta: float) -> void:
 		
 	is_ontarget = true
 	
-	var a := target.normalized()
+	# To pivot local
+	var a := (pivot_home.basis.inverse() * (target - pivot_home.position)).normalized()
 	
-	var theta := a.angle_to(Vector3.UP)
+	var theta := a.angle_to(Vector3.FORWARD)
 	
 	if theta > pivot_range:
-		var perp_axis := Vector3.UP.cross(a)
+		var perp_axis := Vector3.FORWARD.cross(a)
 		if perp_axis.length_squared() < 1e-5:
 			perp_axis = Vector3.RIGHT
-		a = Vector3.UP.rotated(perp_axis.normalized(), pivot_range)
+		a = Vector3.FORWARD.rotated(perp_axis.normalized(), pivot_range)
 		is_ontarget = false
 		#print("rot too high %s" % theta)
 	
-	var dir := -pivot.basis.z
+	var dir := pivot_home.basis.inverse() * -pivot.basis.z
 	var dist := dir.angle_to(a)
 	if dist <= delta * 1:
 		dir = a
@@ -67,7 +69,7 @@ func _physics_process(delta: float) -> void:
 		is_inline = false
 		#print("out of line")
 	
-	pivot.basis = Basis.looking_at(dir)
+	pivot.basis = pivot_home.basis * Basis.looking_at(dir)
 	
 	if is_ontarget == true:
 		if target.length() > target_range:
