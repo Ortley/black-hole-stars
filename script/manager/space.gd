@@ -43,8 +43,7 @@ func shift() -> void:
 	
 	for body in get_tree().get_nodes_in_group("space_bodies"):
 		if body is NormalSpaceBody:
-			#body.origin = origin
-			body.global_position = body.real_trans.origin.sub(origin).to_vec3()
+			body.global_position = body.real_transform.origin.sub(origin).to_vec3()
 			body.prev = body.global_position
 
 func _process(delta: float) -> void:
@@ -54,7 +53,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	var a = target.real_trans.origin.to_vec3()# + zoom * cam_basis.z
+	var a = target.real_transform.origin.to_vec3()# + zoom * cam_basis.z
 	normal_cam_root.x = a.x
 	normal_cam_root.y = a.y
 	normal_cam_root.z = a.z

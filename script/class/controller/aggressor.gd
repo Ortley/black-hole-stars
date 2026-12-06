@@ -13,13 +13,13 @@ func _ready() -> void:
 func _get_target_col() -> PackedFloat64Array:
 	var relative_target := DoubleVector.from_vec3(
 		target.global_basis.inverse() * 
-		Targets.list[target.target_idx].sub(target.real_trans.origin).to_vec3()
+		Targets.list[target.target_idx].sub(target.real_transform.origin).to_vec3()
 		)
 	
 	var weapon_relative: Array[DoubleVector] = []
 	weapon_relative.resize(target.weapons.size())
 	for i in target.weapons.size():
-		weapon_relative[i] = relative_target.sub(target.real_trans.origin)
+		weapon_relative[i] = relative_target.sub(target.real_transform.origin)
 	
 	
 	# rotation R

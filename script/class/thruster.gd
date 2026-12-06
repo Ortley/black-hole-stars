@@ -1,4 +1,4 @@
-extends Node3D
+extends ShipPart
 class_name Thruster
 
 @export var magnitude := 0.0

@@ -1,4 +1,4 @@
-extends Node3D
+extends ShipPart
 class_name Weapon
 
 const TURRET_GLOW = preload("uid://3pf6suua74bp")
@@ -16,8 +16,6 @@ const TURRET_GLOW = preload("uid://3pf6suua74bp")
 @onready var pivot_home: Marker3D = $PivotHome
 @onready var status: GeometryInstance3D = $Pivot/Status
 
-@onready var local_transform: DoubleTransform
-
 var has_target: bool = false
 var target := Vector3.FORWARD
 var is_inline := false
@@ -29,14 +27,6 @@ var material: StandardMaterial3D
 func _ready() -> void:
 	material = TURRET_GLOW.duplicate(true)
 	status.material_override = material
-	
-	var parent: Node = get_parent()
-	while parent != null and parent is not NormalSpaceBody:
-		parent = parent.get_parent()
-	if parent is NormalSpaceBody:
-		local_transform = DoubleTransform.new()
-		local_transform.origin = DoubleVector.from_vec3(parent.to_local(global_position))
-		local_transform.basis = DoubleBasis.from_basis(parent.global_basis.inverse() * global_basis)
 
 
 func _physics_process(delta: float) -> void:

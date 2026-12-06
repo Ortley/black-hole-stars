@@ -1,4 +1,4 @@
-extends Node3D
+extends ShipPart
 class_name RCS
 
 @export var magnitude := 0.0
@@ -10,20 +10,10 @@ class_name RCS
 @onready var gas_2: CSGCylinder3D = $Exhaust/Gas2
 @onready var noise: FastNoiseLite = FastNoiseLite.new()
 
-@onready var local_transform: DoubleTransform
-
 var active := false
 var offset := randi()
 
 func _ready() -> void:
-	var parent: Node = get_parent()
-	while parent != null and parent is not NormalSpaceBody:
-		parent = parent.get_parent()
-	if parent is NormalSpaceBody:
-		local_transform = DoubleTransform.new()
-		local_transform.origin = DoubleVector.from_vec3(parent.to_local(global_position))
-		local_transform.basis = DoubleBasis.from_basis(parent.global_basis.inverse() * global_basis)
-	
 	noise.seed = randi()
 
 func _process(_delta: float) -> void:

@@ -17,13 +17,14 @@ radius = 0.25
 height = 0.2
 
 [node name="PivotHome" type="Marker3D" parent="." unique_id=1136802168]
-transform = Transform3D(1, 0, 0, 0, 0.819152, -0.57357645, 0, 0.57357645, 0.819152, 0, 0.3, 0.1)
+transform = Transform3D(1, 0, 0, 0, 0.819152, -0.57357645, 0, 0.57357645, 0.819152, 0, 0.20000002, 0)
 gizmo_extents = 2.0
 
 [node name="Pivot" type="Node3D" parent="." unique_id=655826780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 0.8086748, -0.5882559, 0, 0.5882559, 0.8086748, 0, 0.20000002, 0)
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="Pivot" unique_id=400900370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, 0.1)
 layers = 2
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="Pivot/CSGCombiner3D" unique_id=1918587467]
@@ -48,15 +49,36 @@ radius = 0.045
 height = 0.425
 
 [node name="BarrelEnd" type="Node3D" parent="Pivot" unique_id=599138481]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, -2.3000002)
 
 [node name="Status" type="CSGCombiner3D" parent="Pivot" unique_id=1733284630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, 0.1)
 layers = 2
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Pivot/Status" unique_id=1908579691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.15)
 size = Vector3(0.01, 0.13, 2.3)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Pivot" unique_id=1409285356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09999998, 0.050000004)
-size = Vector3(0.3, 0.2, 0.2)
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=939197013]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=496910477]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.2, 0)
+layers = 2
+radius = 0.2
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=7058950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19999999, 0.25)
+operation = 1
+size = Vector3(1, 1.4, 0.5)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=1833796909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20000002, 0)
+radius = 0.2
+radial_segments = 32
+rings = 16
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=34855745]
+operation = 1
+radius = 0.2
+sides = 32

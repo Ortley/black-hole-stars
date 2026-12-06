@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bqgm1h2l0q1se"]
 
 [ext_resource type="Sky" uid="uid://bstsml4siouha" path="res://res/sky/space.tres" id="1_0lu6w"]
-[ext_resource type="Script" uid="uid://bam1jhwo5dvuo" path="res://script/class/normal_space_body.gd" id="1_5kiuu"]
 [ext_resource type="Script" uid="uid://ypunvoqwx5df" path="res://script/manager/space.gd" id="1_dbls1"]
 [ext_resource type="PackedScene" uid="uid://cipis777hf8e7" path="res://res/parts/rcs/orth_4_horn.tscn" id="3_p1ry8"]
+[ext_resource type="Script" uid="uid://cp6t4c47mi4bp" path="res://script/class/ship.gd" id="3_ux4dc"]
 [ext_resource type="PackedScene" uid="uid://crhu1vf6n4va3" path="res://res/parts/thruster/raptor.tscn" id="3_xlg7c"]
 [ext_resource type="Script" uid="uid://dl6ohdvmjcjjs" path="res://script/class/controller/player.gd" id="5_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://c1ag7ubfdruq5" path="res://res/parts/weapon/turret_mk1.tscn" id="5_qpk70"]
@@ -894,14 +894,14 @@ transform = Transform3D(-0.2035172, 0.7570434, 0.62085986, -0.9420396, 0.0213431
 [node name="CSGBox3D128" parent="World/Normal/Node3D" unique_id=32256778 instance=ExtResource("6_xlg7c")]
 transform = Transform3D(-0.8877307, 0.45180655, -0.088345826, -0.22529201, -0.593717, -0.77249175, -0.4014691, -0.6658615, 0.62884927, 20.785812, 44.789764, 31.12576)
 
-[node name="Smartmobile" type="RigidBody3D" parent="World/Normal" unique_id=1007455145]
+[node name="Smartmobile" type="RigidBody3D" parent="World/Normal" unique_id=1112681319]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0109863, 26.627737, -7.1253815)
 mass = 1000.0
 gravity_scale = 0.0
 center_of_mass_mode = 1
 can_sleep = false
-script = ExtResource("1_5kiuu")
-metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
+script = ExtResource("3_ux4dc")
+metadata/_custom_type_script = "uid://cp6t4c47mi4bp"
 
 [node name="Model" type="Node3D" parent="World/Normal/Smartmobile" unique_id=1499540007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6500001)
@@ -1001,11 +1001,9 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 
 [node name="TurretMk1" parent="World/Normal/Smartmobile" unique_id=478479245 instance=ExtResource("5_qpk70")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8000001)
-enable = false
 
 [node name="TurretMk2" parent="World/Normal/Smartmobile" unique_id=2054260857 instance=ExtResource("5_qpk70")]
 transform = Transform3D(-1, -7.642742e-15, 8.742278e-08, 0, -1, -8.742278e-08, 8.742278e-08, -8.742278e-08, 1, 0, -0.2, -1.8000001)
-enable = false
 
 [node name="Orth4Horn" parent="World/Normal/Smartmobile" unique_id=1681106376 instance=ExtResource("3_p1ry8")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.4, 0, -1)
@@ -1021,7 +1019,6 @@ transform = Transform3D(1.3113416e-07, 1, 0, -1, 1.3113416e-07, 0, 0, 0, 1, 0.69
 
 [node name="LongShot" parent="World/Normal/Smartmobile" unique_id=1122851005 instance=ExtResource("6_yq8tf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.6)
-enable = false
 
 [node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="World/Normal/Smartmobile" unique_id=1924401349]
 transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1, 0, -4.371139e-08, 0, 0, 0)
@@ -1036,13 +1033,13 @@ metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
 [node name="Horizon" parent="World/Normal/Smartmobile" unique_id=18789745 instance=ExtResource("9_ux4dc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Evil" type="RigidBody3D" parent="World/Normal" unique_id=2057398848]
+[node name="Evil" type="RigidBody3D" parent="World/Normal" unique_id=1759532711]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -14)
 collision_layer = 3
 mass = 250.0
-script = ExtResource("1_5kiuu")
-metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
+script = ExtResource("3_ux4dc")
+metadata/_custom_type_script = "uid://cp6t4c47mi4bp"
 
 [node name="CSGBox3D" type="CSGBox3D" parent="World/Normal/Evil" unique_id=1515375083]
 layers = 2
@@ -1055,13 +1052,13 @@ shape = SubResource("BoxShape3D_qpk70")
 script = ExtResource("6_ll5lq")
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
 
-[node name="LargeMale" type="RigidBody3D" parent="World/Normal" unique_id=1492559782]
+[node name="LargeMale" type="RigidBody3D" parent="World/Normal" unique_id=1490812344]
 transform = Transform3D(-0.25881907, -0.25, 0.9330126, -1.13133405e-08, 0.9659259, 0.258819, -0.96592593, 0.066987306, -0.25000003, -187, -32.8, -44.600002)
 rotation_edit_mode = 2
 mass = 200000.0
 linear_velocity = Vector3(9.33, 2.59, -2.5)
-script = ExtResource("1_5kiuu")
-metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
+script = ExtResource("3_ux4dc")
+metadata/_custom_type_script = "uid://cp6t4c47mi4bp"
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="World/Normal/LargeMale" unique_id=2077495635]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
@@ -1251,12 +1248,12 @@ collision_layer = 3
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Normal/LargeMale/Target/Area3D" unique_id=1865269368]
 shape = SubResource("SphereShape3D_e2qv1")
 
-[node name="RandomBS" type="RigidBody3D" parent="World/Normal" unique_id=1823520982]
+[node name="RandomBS" type="RigidBody3D" parent="World/Normal" unique_id=1885372763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.538702, -7.1322722, -22.50491)
 collision_layer = 3
 angular_velocity = Vector3(0.20943952, 0.20943952, 0.20943952)
-script = ExtResource("1_5kiuu")
-metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
+script = ExtResource("3_ux4dc")
+metadata/_custom_type_script = "uid://cp6t4c47mi4bp"
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="World/Normal/RandomBS" unique_id=98897662]
 layers = 2
@@ -1272,12 +1269,12 @@ shape = SubResource("SphereShape3D_81276")
 script = ExtResource("6_ll5lq")
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
 
-[node name="Spinner" type="RigidBody3D" parent="World/Normal" unique_id=1188474916]
+[node name="Spinner" type="RigidBody3D" parent="World/Normal" unique_id=1820187446]
 transform = Transform3D(1, -1.4901161e-08, 2.9802322e-08, 0, 1.0000001, 7.450581e-09, 0, 0, 1.0000001, 3.0517578e-05, 3.0000038, 0)
 mass = 5000.0
 angular_velocity = Vector3(0.017453292, 0, 0)
-script = ExtResource("1_5kiuu")
-metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
+script = ExtResource("3_ux4dc")
+metadata/_custom_type_script = "uid://cp6t4c47mi4bp"
 
 [node name="CSGBox3D" type="CSGBox3D" parent="World/Normal/Spinner" unique_id=510442086]
 layers = 2
@@ -1307,11 +1304,11 @@ shape = SubResource("BoxShape3D_e2qv1")
 script = ExtResource("6_ll5lq")
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
 
-[node name="Aggressor" type="RigidBody3D" parent="World/Normal" unique_id=217070049]
+[node name="Aggressor" type="RigidBody3D" parent="World/Normal" unique_id=486738177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2790575, -15.509832)
 mass = 1000.0
-script = ExtResource("1_5kiuu")
-metadata/_custom_type_script = "uid://bam1jhwo5dvuo"
+script = ExtResource("3_ux4dc")
+metadata/_custom_type_script = "uid://cp6t4c47mi4bp"
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="World/Normal/Aggressor" unique_id=1598453173]
 layers = 2

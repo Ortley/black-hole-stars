@@ -106,9 +106,11 @@ func add_target(t: Target) -> int:
 	return idx
 
 func is_target_live(i: int) -> bool:
-	return mask[i]
+	return mask[i] if 0 <= i and i < len(mask) else false
 
 func free_target(i: int) -> void:
+	assert(0 <= i and i < len(mask))
+	
 	mask[i] = false
 	
 	lowest_free = min(lowest_free, i)

@@ -20,7 +20,7 @@ func stateful_activation(error, delta) -> Variant:
 	if prev == null:
 		prev = error
 	integral += error
-	var derivative = error - prev
+	var derivative = (error - prev) / delta
 	prev = error
 	
 	return activation(error, integral, derivative)

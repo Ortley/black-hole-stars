@@ -1,7 +1,7 @@
 extends Node
 class_name ShipController
 
-@export var target: NormalSpaceBody
+@export var target: Ship
 var activation: PackedFloat64Array = []
 var applied: PackedFloat64Array = []
 var target_col: PackedFloat64Array = []
@@ -10,6 +10,7 @@ var bvls_context: BVLS.Context
 var active := false
 
 func _ready() -> void:
+	print(target)
 	bvls_context = Util.build_rcs_bvls_context(target.rcs)
 	active = true
 
