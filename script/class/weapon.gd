@@ -28,6 +28,8 @@ func _ready() -> void:
 	material = TURRET_GLOW.duplicate(true)
 	status.material_override = material
 
+	barrel_end.visible = false
+
 
 func _physics_process(delta: float) -> void:
 	if enable == false or has_target == false:

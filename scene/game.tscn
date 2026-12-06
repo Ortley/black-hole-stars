@@ -172,26 +172,6 @@ radius = 1.3000001
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 
-[sub_resource type="GDScript" id="GDScript_ll5lq"]
-script/source = "extends Button
-
-@export_file(\"*.tscn\") var return_scene := \"\"
-var was_clicked := false
-
-func _ready() -> void:
-	pressed.connect(_on_pressed)
-
-func _on_pressed() -> void:
-	if was_clicked == true:
-		get_tree().change_scene_to_file(return_scene)
-	else:
-		text = \"Are you sure? [Yes]\"
-		was_clicked = true
-		await get_tree().create_timer(4.0).timeout
-		text = \"Return to main menu\"
-		was_clicked = false
-"
-
 [sub_resource type="Gradient" id="Gradient_ll5lq"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.5)
@@ -1031,7 +1011,7 @@ visible2 = false
 metadata/_custom_type_script = "uid://p8ys5k2lcpa3"
 
 [node name="Horizon" parent="World/Normal/Smartmobile" unique_id=18789745 instance=ExtResource("9_ux4dc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000038, -0.5999999)
 
 [node name="Evil" type="RigidBody3D" parent="World/Normal" unique_id=1759532711]
 unique_name_in_owner = true
@@ -1458,36 +1438,7 @@ environment = SubResource("Environment_17rxn")
 [node name="UI" type="CanvasLayer" parent="." unique_id=1299511746]
 layer = 1000
 
-[node name="Control" type="Control" parent="UI" unique_id=1822024654]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/Control" unique_id=616727702]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 25
-
-[node name="Return" type="Button" parent="UI/Control/MarginContainer" unique_id=343676004]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-text = "Return to main menu"
-script = SubResource("GDScript_ll5lq")
-return_scene = "uid://p8hovdfr7dsj"
-
-[node name="FlightPanel" type="Control" parent="UI" unique_id=329035029]
+[node name="Contols" type="Control" parent="UI" unique_id=329035029]
 layout_mode = 3
 anchor_left = 0.032
 anchor_top = 0.053000003
@@ -1499,7 +1450,7 @@ script = ExtResource("7_17rxn")
 stretch_mode = 2
 metadata/_custom_type_script = "uid://d4cevuntex6ih"
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/FlightPanel" unique_id=321911124]
+[node name="MarginContainer" type="MarginContainer" parent="UI/Contols" unique_id=321911124]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1511,15 +1462,16 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="RichTextLabel" type="RichTextLabel" parent="UI/FlightPanel/MarginContainer" unique_id=1826096494]
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/Contols/MarginContainer" unique_id=1826096494]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("9_ym5sv")
 bbcode_enabled = true
-text = "-- Controls --
-Throttle up/down - R/F
-Pitch - W/S
-Yaw - A/D
-Roll - E/Q
+text = "-- [b]Controls[/b] --
+Throttle up/down - [color=#ff6]R • F[/color]
+Pitch - [color=#ff6]W • S[/color]
+Yaw - [color=#ff6]A • D[/color]
+Roll - [color=#ff6]E • Q[/color]
+Switch Target - [color=#ff6][ • ][/color]
 
 Hold Space to lock direction
 Hold Backspace to stabilise rotation 

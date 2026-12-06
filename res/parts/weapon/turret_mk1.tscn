@@ -13,7 +13,7 @@ rings = 8
 [node name="TurretMk1" type="Node3D" unique_id=2054260857]
 script = ExtResource("1_tqxdh")
 target_range = 150.0
-pivot_range = 1.2570000000000001
+pivot_range = 1.257
 rpm = 7500.0
 projectile_mass = 0.127
 metadata/_custom_type_script = "uid://cbjstbhhmnuuv"
